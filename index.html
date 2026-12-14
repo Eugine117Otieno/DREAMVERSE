@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DREAMVERSE | Explore Your Imagination</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080817;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #101027;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background:
+    radial-gradient(circle at center, #30205d, #080817 70%);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 80px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #c4c4d8;
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+button {
+    background: #8b5cf6;
+    border: none;
+    padding: 15px 30px;
+    margin-top: 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #6d28d9;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.worlds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.world-card {
+    background: #17172f;
+    border: 1px solid #35355b;
+    padding: 35px 20px;
+    border-radius: 18px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.world-card:hover {
+    transform: translateY(-10px);
+    border-color: #a78bfa;
+}
+
+.world-card h3 {
+    margin: 15px 0;
+    color: #c4b5fd;
+}
+
+.world-card p {
+    color: #b8b8cc;
+    line-height: 1.5;
+}
+
+.icon {
+    font-size: 45px;
+}
+
+.create {
+    text-align: center;
+    background: #12122b;
+}
+
+input {
+    width: min(90%, 400px);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #777;
+    background: #20203b;
+    color: white;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+#message {
+    margin-top: 20px;
+    color: #c4b5fd;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    background: #101027;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DREAMVERSE ✨</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#worlds">Worlds</a>
+        <a href="#create">Create</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Enter Your <span>Dream</span></h1>
+
+    <p>
+        Welcome to DREAMVERSE, a universe where
+        imagination becomes an adventure.
+        Discover new worlds and create something extraordinary.
+    </p>
+
+    <button onclick="exploreWorlds()">
+        Explore Worlds →
+    </button>
+</div>
+
+<section id="worlds">
+
+    <h2 class="section-title">Discover New Worlds</h2>
+
+    <div class="worlds">
+
+        <div class="world-card">
+            <div class="icon">🌌</div>
+            <h3>Galaxy World</h3>
+            <p>Explore distant galaxies and mysterious stars.</p>
+        </div>
+
+        <div class="world-card">
+            <div class="icon">🏰</div>
+            <h3>Fantasy Kingdom</h3>
+            <p>Discover magical kingdoms and hidden treasures.</p>
+        </div>
+
+        <div class="world-card">
+            <div class="icon">🤖</div>
+            <h3>Future City</h3>
+            <p>Experience a futuristic world powered by technology.</p>
+        </div>
+
+        <div class="world-card">
+            <div class="icon">🌊</div>
+            <h3>Ocean Planet</h3>
+            <p>Discover mysterious underwater civilizations.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="create" id="create">
+
+    <h2 class="section-title">Create Your Own World</h2>
+
+    <p>Give your imagination a name.</p>
+
+    <input
+        type="text"
+        id="worldName"
+        placeholder="Enter your world name..."
+    >
+
+    <br>
+
+    <button onclick="createWorld()">
+        Create My World ✨
+    </button>
+
+    <div id="message"></div>
+
+</section>
+
+<footer>
+    © 2026 DREAMVERSE. Explore Beyond Imagination.
+</footer>
+
+<script>
+
+function exploreWorlds() {
+    document.getElementById("worlds")
+    .scrollIntoView({behavior: "smooth"});
+}
+
+function createWorld() {
+    let name = document.getElementById("worldName").value;
+
+    if (name.trim() === "") {
+        document.getElementById("message").innerText =
+        "Please enter a world name!";
+    } else {
+        document.getElementById("message").innerText =
+        "✨ Your world '" + name +
+        "' has been imagined! Welcome to DREAMVERSE.";
+    }
+}
+
+</script>
+
+</body>
+</html>
